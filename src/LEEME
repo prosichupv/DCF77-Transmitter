@@ -1,0 +1,14 @@
+# En Windows, como administrador:
+#  - Instalar usbipd-win
+#  - usbipd list
+#  - usbipd bind --busid <busid> (Solo la primera vez)
+#  - usbipd attach --wsl --busid <busid>
+
+# compilar
+pio run
+
+# Subir firmware
+pio run -t upload
+
+# Ver monitor serie
+pio device monitor -b 115200

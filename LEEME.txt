@@ -1,0 +1,64 @@
+# Cómo hacer visible un puerto USB en WSL
+
+Para usar dispositivos USB (como un Arduino) dentro de WSL 2, se utiliza la herramienta `usbipd-win`.
+
+## Pasos en Windows (PowerShell con Administrador)
+
+1.  **Listar los dispositivos conectados:**
+    ```powershell
+    usbipd list
+    ```
+    Identifica el **BUSID** de tu dispositivo (ej. `4-4`).
+
+2.  **Vincular el dispositivo (solo la primera vez):**
+    ```powershell
+    usbipd bind --busid <BUSID>
+    ```
+
+3.  **Conectar el dispositivo a WSL:**
+    ```powershell
+    usbipd attach --wsl --busid <BUSID>
+    ```
+    *Nota: Mantén la terminal de WSL abierta mientras ejecutas esto.*
+
+## Pasos en WSL (Linux)
+
+1.  **Verificar que el dispositivo es visible:**
+    ```bash
+    lsusb
+    ```
+    Deberías ver tu dispositivo en la lista.
+
+## Desconectar el dispositivo
+
+Cuando termines, puedes devolver el control a Windows ejecutando en PowerShell:
+```powershell
+usbipd detach --busid <BUSID>
+```
+
+---
+*Referencia: [Conectar dispositivos USB en WSL](https://learn.microsoft.com/es-es/windows/wsl/connect-usb)*
+
+## Compilación y Flasheo con PlatformIO (pio)
+
+Este proyecto está configurado para la placa **NodeMCU v2** (ESP8266). La configuración se encuentra en el archivo `platformio.ini`.
+
+### Comandos principales:
+
+1.  **Compilar el proyecto:**
+    ```bash
+    pio run
+    ```
+
+2.  **Flashear (subir) a la placa:**
+    ```bash
+    # Asegúrate de haber hecho el 'attach' del USB primero
+    pio run --target upload
+    ```
+
+3.  **Abrir el monitor serie:**
+    ```bash
+    pio device monitor
+    ```
+
+*Nota: Todos estos comandos se ejecutan desde la terminal de WSL dentro de la carpeta del proyecto.*

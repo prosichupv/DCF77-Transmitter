@@ -22,12 +22,15 @@
 // NOTE: DCF77 signaling is slow. Each time code takes a whole minute to transmit. Devices should need at least 1-3 minutes to properly synchronize to the signal.
 
 // Wi-Fi configuration
-//const char* wifi_ssid   = "MyWiFiNetwork";
-//const char* wifi_pass   = "S3cr3tWiFiP4ssw0rd";
+const char* wifi_ssid   = "RM24";
+const char* wifi_pass   = "aabbccddee";
 
 // NTP configuration
 const char* ntp_server = "pool.ntp.org"; // https://www.ntppool.org/use.html - https://www.ntppool.org/tos.html
+//const char* ntp_server = "192.168.1.2";
 const char* time_zone = "CET-1CEST-2,M3.5.0/02:00:00,M10.5.0/03:00:00"; // Pick a time zone from https://remotemonitoringsystems.ca/time-zone-abbreviations.php
+//const char* time_zone = "HAW10"; // Hawaii
+
 const int ntp_sync_interval_hours = 3; // How many hours between NTP syncs over Wi-Fi. Transmitter temporarily stops when syncing over Wi-Fi. ESP's internal clock is imprecise, keep the value low.
 
 // GPIO Pin configuration
